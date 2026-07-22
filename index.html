@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trắc Nghiệm Ngữ Pháp Tiếng Anh (50 Câu)</title>
+  <style>
+    :root {
+      --primary: #4f46e5;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text: #1e293b;
+      --border: #e2e8f0;
+      --success: #16a34a;
+      --error: #dc2626;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      margin: 0;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      text-align: center;
+      color: var(--primary);
+      margin-bottom: 25px;
+    }
+
+    .score-board {
+      position: sticky;
+      top: 10px;
+      background: var(--primary);
+      color: white;
+      padding: 12px 24px;
+      border-radius: 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 25px;
+      font-weight: bold;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+      z-index: 100;
+    }
+
+    .question-card {
+      background: var(--card-bg);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    }
+
+    .question-title {
+      font-weight: 600;
+      font-size: 1.1rem;
+      margin-bottom: 16px;
+    }
+
+    .options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .option-btn {
+      background: var(--card-bg);
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 16px;
+      text-align: left;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background-color: #f5f3ff;
+    }
+
+    .option-btn.correct {
+      background-color: #dcfce7;
+      border-color: var(--success);
+      color: #14532d;
+      font-weight: 600;
+    }
+
+    .option-btn.incorrect {
+      background-color: #fee2e2;
+      border-color: var(--error);
+      color: #7f1d1d;
+    }
+
+    .explanation {
+      display: none;
+      background-color: #f1f5f9;
+      border-left: 4px solid var(--primary);
+      padding: 12px 16px;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.95rem;
+      margin-top: 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Bài Tập Trắc Nghiệm Ngữ Pháp (50 Câu)</h1>
+    
+    <div class="score-board">
+      <span id="score">Điểm: 0 / 50</span>
+      <span id="progress">Đã làm: 0 / 50</span>
+    </div>
+
+    <div id="quiz-container"></div>
+  </div>
+
+  <script>
+    const questions = [
+      // --- Phần 1: 20 câu hỏi đầu ---
+      {
+        id: 1, code: "554334",
+        question: "The movie was so touching that everyone in the theater ________.",
+        options: ["cries", "cried", "cryed", "cry"],
+        answer: 1,
+        explanation: "Động từ 'was' ở thì Quá khứ đơn, nên vế sau cũng chia Quá khứ đơn ('cried'). Từ 'cryed' là viết sai chính tả."
+      },
+      {
+        id: 2, code: "554335",
+        question: "He always ________ tea to coffee in the morning when he worked in the office.",
+        options: ["preferred", "prefered", "prefers", "prefer"],
+        answer: 0,
+        explanation: "Mệnh đề 'when he worked...' chỉ thói quen trong quá khứ -> dùng Quá khứ đơn ('preferred'). Động từ 'prefer' thêm -ed cần gấp đôi chữ 'r'."
+      },
+      {
+        id: 3, code: "554336",
+        question: "He ________ a fascinating article about space travel yesterday.",
+        options: ["reads", "reading", "readed", "read"],
+        answer: 3,
+        explanation: "'Yesterday' chỉ quá khứ. Động từ bất quy tắc 'read' dạng quá khứ vẫn viết là 'read' (đọc là /red/)."
+      },
+      {
+        id: 4, code: "554337",
+        question: "This book ________ as interesting as I thought it would be.",
+        options: ["weren't", "wasn't", "isn't", "aren't"],
+        answer: 1,
+        explanation: "'As I thought it would be' thể hiện sự so sánh với suy nghĩ trong quá khứ. Chủ ngữ 'This book' số ít -> 'wasn't'."
+      },
+      {
+        id: 5, code: "554338",
+        question: "What ________ you enjoy most about your work?",
+        options: ["does", "do", "are", "were"],
+        answer: 1,
+        explanation: "Câu hỏi Hiện tại đơn về suy nghĩ/cảm nhận với động từ thường 'enjoy' và chủ ngữ 'you' -> mượn trợ động từ 'do'."
+      },
+      {
+        id: 6, code: "244209",
+        question: "Does she ________ as a professor at your university?",
+        options: ["work", "worked", "works", "working"],
+        answer: 0,
+        explanation: "Trong câu hỏi đã có trợ động từ 'Does', động từ chính phải ở dạng nguyên thể ('work')."
+      },
+      {
+        id: 7, code: "244210",
+        question: "I ________ coffee very often.",
+        options: ["didn't drink", "doesn't drink", "haven't drunk", "don't drink"],
+        answer: 3,
+        explanation: "'Very often' chỉ thói quen ở hiện tại -> dùng Hiện tại đơn. Chủ ngữ 'I' đi với 'don't drink'."
+      },
+      {
+        id: 8, code: "244211",
+        question: "He ________ my company's director but he will help us with our project.",
+        options: ["weren't", "hasn't been", "won't be", "isn't"],
+        answer: 3,
+        explanation: "Nêu một thực tế ở hiện tại: 'Anh ấy không phải là...' ('isn't'), vế sau là hành động tương lai ('will help')."
+      },
+      {
+        id: 9, code: "244212",
+        question: "I called her but she ________ on the phone.",
+        options: ["weren't", "wasn't", "didn't", "isn't"],
+        answer: 1,
+        explanation: "Trạng thái ở quá khứ khi gọi điện. Cụm 'on the phone' đi với to be, chủ ngữ 'she' -> 'wasn't'."
+      },
+      {
+        id: 10, code: "244213",
+        question: "I ________ any beer last night but I still felt tired.",
+        options: ["hadn't drunk", "won't drink", "didn't drink", "don't drink"],
+        answer: 2,
+        explanation: "'Last night' (tối qua) chỉ thời gian trong quá khứ -> dùng Quá khứ đơn dạng phủ định ('didn't drink')."
+      },
+      {
+        id: 11, code: "244214",
+        question: "What ________ she ________ in the supermarket last week?",
+        options: ["has/bought", "will/buy", "did/buy", "does/buy"],
+        answer: 2,
+        explanation: "'Last week' chỉ thời gian quá khứ. Cấu trúc câu hỏi Quá khứ đơn: Did + S + V(nguyên thể) -> 'did / buy'."
+      },
+      {
+        id: 12, code: "244215",
+        question: "Their parents ________ at home when the robber broke into their house.",
+        options: ["aren't", "didn't", "wasn't", "weren't"],
+        answer: 3,
+        explanation: "Trạng thái ở quá khứ khi tên trộm đột nhập. Chủ ngữ 'Their parents' số nhiều -> dùng 'weren't'."
+      },
+      {
+        id: 13, code: "244216",
+        question: "When Lucy ________ to the interview yesterday, she wore her best suit.",
+        options: ["went", "was going", "had gone", "goes"],
+        answer: 0,
+        explanation: "Chuỗi hành động nối tiếp xảy ra trong quá khứ ('yesterday') -> dùng Quá khứ đơn ('went')."
+      },
+      {
+        id: 14, code: "244217",
+        question: "________ your dad angry when he saw your broken car?",
+        options: ["Was", "Had", "Were", "Did"],
+        answer: 0,
+        explanation: "'Angry' là tính từ nên câu hỏi dùng *to be*. Thời quá khứ ('saw') và chủ ngữ 'your dad' số ít -> dùng 'Was'."
+      },
+      {
+        id: 15, code: "244218",
+        question: "________ there many mosquitoes in the countryside in the past?",
+        options: ["Was", "Did", "Have", "Were"],
+        answer: 3,
+        explanation: "Cấu trúc 'there + be' ở quá khứ. Danh từ 'mosquitoes' số nhiều -> dùng 'Were there'."
+      },
+      {
+        id: 16, code: "244219",
+        question: "The moon ________ round the earth.",
+        options: ["is going", "goes", "go", "went"],
+        answer: 1,
+        explanation: "Sự thật hiển nhiên/quy luật tự nhiên -> chia Hiện tại đơn. Chủ ngữ 'The moon' số ít -> 'goes'."
+      },
+      {
+        id: 17, code: "244220",
+        question: "She ________ interested in reading detective stories.",
+        options: ["were", "are", "is", "was"],
+        answer: 2,
+        explanation: "Cấu trúc 'be interested in' chỉ sở thích ở hiện tại. Chủ ngữ 'She' đi với 'is'."
+      },
+      {
+        id: 18, code: "244221",
+        question: "Steve ________ English hard every night to get a high score.",
+        options: ["has been studying", "studies", "has studied", "is studying"],
+        answer: 1,
+        explanation: "'Every night' chỉ thói quen lặp lại -> dùng Hiện tại đơn. Chủ ngữ 'Steve' -> 'studies'."
+      },
+      {
+        id: 19, code: "244222",
+        question: "________ your cousins from Australia?",
+        options: ["Do", "Did", "Are", "Were"],
+        answer: 2,
+        explanation: "Hỏi về nguồn gốc ở hiện tại không có động từ thường -> dùng *to be*. Chủ ngữ 'your cousins' số nhiều -> 'Are'."
+      },
+      {
+        id: 20, code: "244223",
+        question: "________ you meet your friends on Sundays?",
+        options: ["Do", "Are", "Did", "Does"],
+        answer: 0,
+        explanation: "'On Sundays' chỉ thói quen lặp lại. Câu hỏi có động từ 'meet' và chủ ngữ 'you' -> dùng trợ động từ 'Do'."
+      },
+
+      // --- Phần 2: 30 câu hỏi mới bổ sung ---
+      {
+        id: 21, code: "212841",
+        question: "How often you ________ to the theatre?",
+        options: ["do you go", "did you go", "were you go", "are you go"],
+        answer: 0,
+        explanation: "'How often' hỏi tần suất thói quen ở hiện tại (Hiện tại đơn). Cấu trúc: How often + do/does + S + V -> 'do you go'."
+      },
+      {
+        id: 22, code: "212842",
+        question: "I'm angry because she always ________ my name wrong.",
+        options: ["spell", "spells", "spelled", "is spell"],
+        answer: 1,
+        explanation: "Vế đầu 'I'm angry' ở hiện tại. Việc cô ấy luôn đánh máy/phát âm sai tên là thói quen ở hiện tại. Chủ ngữ 'she' số ít -> 'spells'."
+      },
+      {
+        id: 23, code: "212843",
+        question: "I ________ them yesterday to check when they were arriving.",
+        options: ["rang", "ring", "rung", "rings"],
+        answer: 0,
+        explanation: "'Yesterday' báo hiệu thì Quá khứ đơn. Dạng quá khứ của động từ 'ring' là 'rang'."
+      },
+      {
+        id: 24, code: "212844",
+        question: "We ________ back from our vacation yesterday and ________ very tired.",
+        options: ["get/feel", "got/felt", "got/feel", "get/felt"],
+        answer: 1,
+        explanation: "Cả hai hành động đều diễn ra trong quá khứ ('yesterday') -> chia Quá khứ đơn cho cả 2 động từ ('got' và 'felt')."
+      },
+      {
+        id: 25, code: "212845",
+        question: "In summer, John often ________ tennis once or twice a week.",
+        options: ["plays", "played", "is plays", "was played"],
+        answer: 0,
+        explanation: "Chỉ thói quen lặp lại vào mùa hè ('often', 'once or twice a week') -> Hiện tại đơn. Chủ ngữ 'John' số ít -> 'plays'."
+      },
+      {
+        id: 26, code: "244446",
+        question: "Unlike other students, I ________ feel ________ going to the library to study.",
+        options: ["didn't - like", "don't - like", "am not - like", "was not - like"],
+        answer: 1,
+        explanation: "Cụm 'feel like + V-ing' nghĩa là 'thích/muốn làm gì'. Phủ định ở hiện tại đơn với chủ ngữ 'I' là 'don't feel like'."
+      },
+      {
+        id: 27, code: "212847",
+        question: "People ________ this school in 2001.",
+        options: ["build", "builded", "building", "built"],
+        answer: 3,
+        explanation: "'In 2001' chỉ mốc thời gian trong quá khứ. Động từ bất quy tắc 'build' dạng quá khứ là 'built'."
+      },
+      {
+        id: 28, code: "212848",
+        question: "When I ________ home last night, I ________ very tired, so I ________ straight to the bed.",
+        options: ["get/am/go", "go/am/went", "got/was/went", "gotten/was/went"],
+        answer: 2,
+        explanation: "Tất cả các hành động xảy ra nối tiếp nhau tối qua ('last night') -> chia Quá khứ đơn hết: 'got', 'was', 'went'."
+      },
+      {
+        id: 29, code: "212849",
+        question: "When I ________ small, I often ________ with a doll.",
+        options: ["was/played", "were/playing", "am/play", "am/played"],
+        answer: 0,
+        explanation: "Diễn tả ký ức/thói quen trong quá khứ khi còn nhỏ ('When I was small') -> dùng Quá khứ đơn: 'was' và 'played'."
+      },
+      {
+        id: 30, code: "212850",
+        question: "I'm sure he ________ a good father because he ________ children.",
+        options: ["is/love", "was/loved", "is/loves", "was/loves"],
+        answer: 2,
+        explanation: "Nhận xét về bản chất/tính cách ở hiện tại ('I'm sure...'). Chủ ngữ 'he' số ít -> dùng 'is' và 'loves'."
+      },
+      {
+        id: 31, code: "212851",
+        question: "Every time I ________ to London I ________ caught in a traffic jam.",
+        options: ["go/get", "went/got", "going/getting", "goes/gets"],
+        answer: 0,
+        explanation: "'Every time' (Mỗi lần) diễn tả một sự việc lặp đi lặp lại như thói quen/quy luật -> Hiện tại đơn. Chủ ngữ 'I' -> 'go' / 'get'."
+      },
+      {
+        id: 32, code: "212852",
+        question: "They frequently ________ conferences at that hotel.",
+        options: ["held", "hold", "holds", "were held"],
+        answer: 1,
+        explanation: "Trạng từ 'frequently' (thường xuyên) chỉ thói quen hiện tại. Chủ ngữ số nhiều 'They' đi với động từ nguyên thể 'hold'."
+      },
+      {
+        id: 33, code: "212853",
+        question: "\"Where's my pen? It ________ on my desk a minute ago.\"",
+        options: ["is", "was", "were", "are"],
+        answer: 1,
+        explanation: "Cụm 'a minute ago' (một phút trước) chỉ thời gian trong quá khứ. Chủ ngữ 'It' số ít -> dùng 'was'."
+      },
+      {
+        id: 34, code: "212854",
+        question: "The dinosaurs died out 65 million years ________.",
+        options: ["last", "ever", "never", "ago"],
+        answer: 3,
+        explanation: "Cấu trúc khoảng thời gian + 'ago' dùng để chỉ sự việc đã xảy ra cách đây bao lâu trong quá khứ."
+      },
+      {
+        id: 35, code: "212855",
+        question: "________ the booking three months ago?",
+        options: ["Do you make", "Were you made", "Are you make", "Did you make"],
+        answer: 3,
+        explanation: "'Three months ago' chỉ thời gian quá khứ. Câu hỏi Quá khứ đơn mượn trợ động từ 'Did' -> 'Did you make'."
+      },
+      {
+        id: 36, code: "212856",
+        question: "Are you still seeing Vivian? No, we ________ seeing each other a long time ago.",
+        options: ["stop", "stoped", "stopped", "stopping"],
+        answer: 2,
+        explanation: "'A long time ago' chỉ thời gian quá khứ. Động từ 'stop' dạng quá khứ phải gấp đôi chữ 'p' -> 'stopped'."
+      },
+      {
+        id: 37, code: "212857",
+        question: "________ the news on TV last night?",
+        options: ["Did you see", "Do you see", "Were you see", "Are you see"],
+        answer: 0,
+        explanation: "'Last night' báo hiệu thì Quá khứ đơn. Động từ thường 'see' trong câu hỏi cần trợ động từ 'Did' -> 'Did you see'."
+      },
+      {
+        id: 38, code: "212858",
+        question: "When ________ the last time you ________ a cigarette?",
+        options: ["was/had", "did/have", "do/have", "were/had"],
+        answer: 0,
+        explanation: "Cụm 'the last time' (lần cuối cùng) đi với *to be* ở quá khứ ('was'), vế sau là hành động quá khứ ('had')."
+      },
+      {
+        id: 39, code: "212859",
+        question: "The baby generally ________ up three times during the night.",
+        options: ["wake", "woke", "woken", "wakes"],
+        answer: 3,
+        explanation: "'Generally' (nhìn chung/thường) chỉ thói quen lặp lại ở hiện tại. Chủ ngữ 'The baby' số ít -> 'wakes'."
+      },
+      {
+        id: 40, code: "212860",
+        question: "It ________ never too late to start eating a healthy diet.",
+        options: ["are", "is", "was", "were"],
+        answer: 1,
+        explanation: "Đây là câu thành ngữ / triết lý sống (Chưa bao giờ là quá muộn...), dùng Hiện tại đơn. Chủ ngữ 'It' -> 'is'."
+      },
+      {
+        id: 41, code: "212861",
+        question: "The restaurants ________ as good as ever and no more expensive.",
+        options: ["are", "is", "was", "were"],
+        answer: 0,
+        explanation: "Nhận xét về chất lượng hiện tại của các nhà hàng. Chủ ngữ 'The restaurants' số nhiều -> dùng 'are'."
+      },
+      {
+        id: 42, code: "212862",
+        question: "Why is she training to be a teacher when she ________ even ________ children?",
+        options: ["didn't/like", "don't/like", "doesn't/like", "isn't/like"],
+        answer: 2,
+        explanation: "Mệnh đề chính 'Why is she...' ở hiện tại. Việc không thích trẻ em là thực tế hiện tại. Chủ ngữ 'she' -> 'doesn't / like'."
+      },
+      {
+        id: 43, code: "212863",
+        question: "When the American Civil War ________ out, I was living abroad.",
+        options: ["breaks", "broken", "broke", "break"],
+        answer: 2,
+        explanation: "Sự kiện lịch sử xảy ra ngắt ngang một hành động đang diễn ra trong quá khứ ('was living') -> dùng Quá khứ đơn ('broke')."
+      },
+      {
+        id: 44, code: "212864",
+        question: "Water ________ to ice at a temperature of 0°C.",
+        options: ["froze", "freezes", "freeze", "frozen"],
+        answer: 1,
+        explanation: "Chân lý / sự thật khoa học hiển nhiên -> chia Hiện tại đơn. Chủ ngữ không đếm được 'Water' -> 'freezes'."
+      },
+      {
+        id: 45, code: "212865",
+        question: "He started his working life as an engineer but later ________ a teacher.",
+        options: ["becomes", "become", "became", "was become"],
+        answer: 2,
+        explanation: "Diễn tả chuỗi sự kiện trong quá khứ ('started... but later...'). Quá khứ đơn của 'become' là 'became'."
+      },
+      {
+        id: 46, code: "212866",
+        question: "My father ________ a biologist and my mother ________ as a nurse in a big hospital.",
+        options: ["is/work", "was/work", "is/works", "was/worked"],
+        answer: 2,
+        explanation: "Nêu nghề nghiệp/công việc thực tế ở hiện tại của bố mẹ. 'My father is...' và 'my mother works...'"
+      },
+      {
+        id: 47, code: "212867",
+        question: "Jazz ________ in the US and ________ now popular throughout the world.",
+        options: ["originated/is", "originates/is", "originate/was", "originated/was"],
+        answer: 0,
+        explanation: "Sự ra đời của nhạc Jazz ở nguồn gốc quá khứ ('originated'), nhưng hiện tại nó đang phổ biến ('is now popular')."
+      },
+      {
+        id: 48, code: "212868",
+        question: "\"________ hungry?\", she asked me.",
+        options: ["You are", "Are you", "Do you", "Did you"],
+        answer: 1,
+        explanation: "'Hungry' là tính từ nên câu hỏi trực tiếp phải dùng động từ *to be*: 'Are you hungry?'."
+      },
+      {
+        id: 49, code: "212869",
+        question: "________ the surname 'Smith' very common in Britain?",
+        options: ["Did", "Do", "Does", "Is"],
+        answer: 3,
+        explanation: "'Common' là tính từ (phổ biến), câu hỏi không có động từ thường nên dùng *to be*. Chủ ngữ 'the surname' số ít -> dùng 'Is'."
+      },
+      {
+        id: 50, code: "212870",
+        question: "Why ________ we have lunch together on Friday?",
+        options: ["don't", "doesn't", "aren't", "weren't"],
+        answer: 0,
+        explanation: "Cấu trúc đưa ra lời gợi ý: 'Why don't we + V(nguyên thể)?' (Tại sao chúng ta không...?). Dùng 'don't' vì chủ ngữ là 'we'."
+      }
+    ];
+
+    let score = 0;
+    let answeredCount = 0;
+
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      
+      questions.forEach((q, index) => {
+        const card = document.createElement('div');
+        card.className = 'question-card';
+        
+        const optionLetters = ['A', 'B', 'C', 'D'];
+        
+        card.innerHTML = `
+          <div class="question-title">
+            Câu ${q.id} [${q.code}]: ${q.question}
+          </div>
+          <div class="options" id="options-${index}">
+            ${q.options.map((opt, i) => `
+              <button class="option-btn" onclick="checkAnswer(${index}, ${i})">
+                <strong>${optionLetters[i]}.</strong> ${opt}
+              </button>
+            `).join('')}
+          </div>
+          <div class="explanation" id="explanation-${index}">
+            <strong>Giải thích:</strong> ${q.explanation}
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function checkAnswer(questionIndex, selectedOption) {
+      const q = questions[questionIndex];
+      const optionsContainer = document.getElementById(`options-${questionIndex}`);
+      const buttons = optionsContainer.getElementsByTagName('button');
+      const explanationDiv = document.getElementById(`explanation-${questionIndex}`);
+
+      for (let btn of buttons) {
+        btn.disabled = true;
+      }
+
+      if (selectedOption === q.answer) {
+        buttons[selectedOption].classList.add('correct');
+        score++;
+      } else {
+        buttons[selectedOption].classList.add('incorrect');
+        buttons[q.answer].classList.add('correct');
+      }
+
+      explanationDiv.style.display = 'block';
+
+      answeredCount++;
+      document.getElementById('score').innerText = `Điểm: ${score} / 50`;
+      document.getElementById('progress').innerText = `Đã làm: ${answeredCount} / 50`;
+    }
+
+    renderQuiz();
+  </script>
+</body>
+</html>
